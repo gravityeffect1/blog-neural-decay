@@ -983,6 +983,28 @@
 
 </style>
     <link rel="stylesheet" href="editorial-theme.css?v=20261129-contact">
+
+    <style>
+        .personal-archive { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--ink); }
+        .archive-kicker { display:flex; justify-content:space-between; flex-wrap:wrap; gap:5px 12px; font:500 .62rem/1.5 var(--mono); letter-spacing:.06em; color:var(--ink-faint); margin-bottom:18px; }
+        .archive-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(16px,3vw,30px); align-items:start; }
+        .archive-grid > * { min-width:0; }
+        .archive-image-link { display:block; background:var(--accent-soft); }
+        .archive-image { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:contain; object-position:center; }
+        .archive-controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; }
+        .archive-controls[hidden] { display:none; }
+        .archive-controls button { border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:2px; min-width:44px; min-height:44px; font:500 1rem var(--mono); cursor:pointer; }
+        .archive-controls button:hover { background:var(--accent-soft); }
+        .archive-count { color:var(--ink-faint); font:400 .7rem var(--mono); font-variant-numeric:tabular-nums; }
+        .archive-intro h3 { font:500 clamp(1.5rem,2.4vw,2.2rem)/1.12 var(--display); letter-spacing:-.025em; color:var(--ink); margin:0 0 15px; }
+        .archive-intro p,.archive-essay-body p { font:400 .94rem/1.85 var(--body-serif); color:var(--ink-soft); margin:0 0 1.15em; overflow-wrap:break-word; }
+        .archive-essay { margin-top:18px; border-top:1px solid var(--line); }
+        .archive-essay summary { cursor:pointer; padding:12px 0; font:500 .75rem/1.5 var(--mono); color:var(--ink); }
+        .archive-essay-body { padding:8px 0 0; }
+        .archive-signature { font-family:var(--display)!important; font-style:italic!important; font-size:1.3rem!important; }
+        body.reading-mode .personal-archive { display:none; }
+        @media(max-width:650px){.archive-grid{grid-template-columns:1fr;gap:16px}.archive-photos{max-width:420px}.archive-image{max-height:520px}.archive-kicker{font-size:.57rem}}
+    </style>
 </head>
 <body>
     <div id="reading-progress-bar"></div>
@@ -1105,6 +1127,41 @@
                                     <div class="author-name">Sara Sova</div>
                                     <div class="author-role">Medical student · UMF Carol Davila · Bucharest</div>
                                     <p class="author-bio">Medical student at UMFCD, Bucharest, navigating the beautiful chaos of third year. Currently surviving on phonk music, mania, and the occasional existential crisis about cuboidal epithelium. Coding when I'm not crying over anatomy.</p>
+                                    <div class="personal-archive" id="personal-archive" aria-label="The person behind the pixels">
+                                        <div class="archive-kicker"><span>PERSONAL ARCHIVE</span><span>AN ONGOING AUTOPORTRAIT</span></div>
+                                        <div class="archive-grid">
+                                            <div class="archive-photos" role="region" aria-label="Personal photographs" tabindex="0">
+                                                <a class="archive-image-link" href="images/sara-portrait.jpg" target="_blank" rel="noopener">
+                                                    <img class="archive-image" src="images/sara-portrait.jpg" alt="Portrait of the author" decoding="async">
+                                                </a>
+                                                <div class="archive-controls" hidden>
+                                                    <button class="archive-prev" type="button" aria-label="Previous photograph">←</button>
+                                                    <span class="archive-count" aria-live="polite">01 / 01</span>
+                                                    <button class="archive-next" type="button" aria-label="Next photograph">→</button>
+                                                </div>
+                                            </div>
+                                            <div class="archive-intro">
+                                                <h3>A brief introduction to <em>the person behind the pixels.</em></h3>
+                                                <p>I've always considered myself something of a master of camouflage. I knew how to blend into the right crowd, how to make myself agreeable, how to occupy just enough space to be present without ever being in the way.</p>
+                                            </div>
+                                        </div>
+                                        <details class="archive-essay">
+                                            <summary>Continue reading</summary>
+                                            <div class="archive-essay-body">
+                                                <p>That particular talent began to fizzle out when someone incredibly important to me told me that I needed to learn to recognise when I was smarter than the rest of the room.</p>
+                                                <p>Would I actually consider myself smarter? Hell no. But I suppose I've finally learnt that there is a difference between humility and deliberately making yourself smaller.</p>
+                                                <p>Beyond being a medical student and a computational medicine enthusiast, I am a self-taught digital and traditional artist, a game developer, a part-time writer of stories and perpetually unfinished novels, a connoisseur of religious studies and mythology, an unapologetically curious human being, and an absolute pain in the ass when it comes to arbitrary rules.</p>
+                                                <p>I have a terrible habit of collecting interests, romanticising the mundane and finding connections between things that have seemingly no business being connected. I find beauty in mathematical abstractions just as easily as I find it in an old painting, a passage of literature, or a particularly beautiful histological specimen.</p>
+                                                <p>I don't think we owe the world a singular, easily digestible version of ourselves.</p>
+                                                <p>Sometimes, the best part about changing who you are, wholeheartedly and almost beyond recognition, is the quiet satisfaction of finally meeting the person you were meant to be all along.</p>
+                                                <p>To the colleagues and friends who happen to stumble upon this little corner of the internet: welcome! And yes, I did, in fact, write about you as well. Cheers!</p>
+                                                <p>And to the mentors, the catalysts, the intellectual accomplices, the unexpected muses, the almosts and the what-ifs; to those who opened doors for me and those who inadvertently taught me how to build my own; to the people who were chapters, footnotes, unfinished sentences, or entire plot twists in the peculiar narrative of my existence — you've left your fingerprints somewhere in these pages, too.</p>
+                                                <p>Some of you might recognise yourselves in a sentence. Others, perhaps, in the space between two.</p>
+                                                <p>Happy reading.</p>
+                                                <p class="archive-signature">— S.</p>
+                                            </div>
+                                        </details>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1522,6 +1579,41 @@
             entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
         }, {threshold: 0.08});
         els.forEach(function(el){ el.classList.add('reveal'); io.observe(el); });
+    })();
+    </script>
+
+    <script>
+    (() => {
+        const archive = document.getElementById('personal-archive');
+        if (!archive) return;
+        const photo = archive.querySelector('.archive-image');
+        const link = archive.querySelector('.archive-image-link');
+        const region = archive.querySelector('.archive-photos');
+        const controls = archive.querySelector('.archive-controls');
+        const count = archive.querySelector('.archive-count');
+        const portrait = 'images/sara-portrait.jpg';
+        // Upload the eleven original photographs as images/personal-archive/01.jpg through 11.jpg.
+        // 01 is the portrait; the current site portrait is a fallback until it is available.
+        const candidates = Array.from({length:11}, (_,i) => 'images/personal-archive/' + String(i+1).padStart(2,'0') + '.jpg');
+        let slides = [portrait], index = 0;
+        function render() {
+            const src=slides[index];
+            photo.src=src; link.href=src;
+            photo.alt=index===0?'Portrait of the author':'Personal archive photograph '+(index+1);
+            count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+            controls.hidden=slides.length<2;
+        }
+        function move(step) { if(slides.length<2) return; index=(index+step+slides.length)%slides.length; render(); }
+        archive.querySelector('.archive-prev').addEventListener('click',()=>move(-1));
+        archive.querySelector('.archive-next').addEventListener('click',()=>move(1));
+        region.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);}});
+        let start=null;
+        photo.addEventListener('touchstart',e=>{const t=e.changedTouches[0];start={x:t.clientX,y:t.clientY};},{passive:true});
+        photo.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0], dx=t.clientX-start.x,dy=t.clientY-start.y;start=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)move(dx<0?1:-1);},{passive:true});
+        photo.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+        function available(src){return new Promise(resolve=>{const img=new Image();img.onload=()=>resolve(src);img.onerror=()=>resolve(null);img.src=src;});}
+        function loadArchive(){Promise.all(candidates.map(available)).then(found=>{slides=[found[0]||portrait,...found.slice(1).filter(Boolean)];index=0;render();});}
+        if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();loadArchive();}},{rootMargin:'160px'});obs.observe(archive);}else loadArchive();
     })();
     </script>
 </body>
