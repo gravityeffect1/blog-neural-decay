@@ -1,7 +1,7 @@
 // Enable guest comments by replacing these public configuration values after deploying the Worker.
 // Never put the Turnstile secret in this file.
 window.neuralDecayComments = {
-    endpoint: '',
+    endpoint: 'https://neural-decay-comments.saramihaela2005.workers.dev',
     siteKey: '0x4AAAAAAGYjpZwnNjHUGCUQ'
 };
 window.mountGuestComments = function(root, post) {
