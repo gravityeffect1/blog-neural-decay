@@ -1187,7 +1187,7 @@
         <div id="caption"></div>
     </div>
 
-    <script src="posts.js?v=20261129"></script>
+    <script src="posts.js?v=20261129-2"></script>
     <script>
         let currentView = 'all';
         let currentTag = null;
@@ -1323,10 +1323,10 @@
         };
 
         window.showFullPost = function(postId, trigger = null) {
-            document.body.classList.add('reading-mode');
-            const triggerTop = trigger ? trigger.getBoundingClientRect().top : null;
             const post = allPosts.find(p => p.id === postId || (p.aliases || []).includes(postId));
             if (!post) return;
+            document.body.classList.add('reading-mode');
+            const triggerTop = trigger ? trigger.getBoundingClientRect().top : null;
             activeBrowsePostId = post.id;
             renderPostBrowser();
             const container = document.getElementById('posts-container');
@@ -1362,7 +1362,7 @@
                     </article>
                 </div>
             `;
-            window.location.hash = `post-${post.id}`;
+            if (window.location.hash !== `#post-${post.id}`) window.location.hash = `post-${post.id}`;
             showProgressBar();
             requestAnimationFrame(() => {
                 const heading = container.querySelector('.full-post-content h1');
@@ -1374,7 +1374,7 @@
                 } else if (heading) {
                     const preferredTop = Math.min(160, Math.max(148, window.innerHeight * 0.18));
                     const shift = heading.getBoundingClientRect().top - preferredTop;
-                    window.scrollTo(0, window.scrollY + shift);
+                    window.scrollTo({ top: window.scrollY + shift, behavior: 'instant' });
                 }
                 updateProgressBar();
             });
@@ -1408,6 +1408,17 @@
         window.closeImageModal = function() {
             document.getElementById('imageModal').style.display = 'none';
         };
+
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.slice(1);
+            if (hash.startsWith('post-')) {
+                const id = hash.slice(5);
+                const post = allPosts.find(p => p.id === id || (p.aliases || []).includes(id));
+                if (post && (!document.body.classList.contains('reading-mode') || activeBrowsePostId !== post.id)) {
+                    window.showFullPost(id);
+                }
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', function() {
             window.addEventListener('scroll', updateProgressBar);
