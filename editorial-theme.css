@@ -1056,3 +1056,17 @@ body.reading-mode .bottom-pins { display: none; }
   .banner-header.banner-top .banner-pin { width: 76%; right: 12px; }
   .bottom-pins { padding: 0 20px; margin-bottom: 38px; gap: 24px; }
 }
+
+/* Top banner: collage shown whole — original proportions and colours, no crop, no caption. */
+.banner-header.banner-top {
+  width: min(980px, calc(100% - 88px)); height: auto; aspect-ratio: 736 / 414;
+  margin: 18px auto 34px; background: none; border-radius: 3px; overflow: hidden;
+}
+.banner-header.banner-top img {
+  position: static; inset: auto; z-index: auto;
+  width: 100%; height: 100%; object-fit: contain;
+  filter: none; animation: none; transform: none;
+}
+@media (max-width: 700px) {
+  .banner-header.banner-top { width: calc(100% - 40px); height: auto; margin: 10px auto 24px; }
+}
