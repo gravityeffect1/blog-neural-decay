@@ -958,6 +958,20 @@
             .gallery-item .cap { padding: 10px 4px 5px; }
         }
 
+        /* Per-article readership and discussion */
+        .post-meta-line { flex-wrap: wrap; }
+        .post-view-count { display: inline-flex; align-items: center; min-height: 20px; font: 0.68rem var(--mono); color: var(--ink-faint); }
+        .post-view-count img { display: block; width: auto; height: 20px; max-width: 100%; }
+        .post-comments { margin: 42px 0 16px; padding-top: 24px; border-top: 1px solid var(--line); }
+        .post-comments h2 { font: 600 clamp(1.35rem, 3vw, 1.8rem)/1.2 var(--display); color: var(--ink); margin-bottom: 10px; }
+        .post-comments p { color: var(--ink-soft); font: 0.9rem/1.6 var(--body-serif); margin: 8px 0 14px; }
+        .post-comments a { color: var(--accent-deep, var(--accent)); text-decoration: underline; text-underline-offset: 3px; }
+        .post-comments .utterances { max-width: 100%; width: 100%; margin: 16px 0; }
+        .post-comments .comments-status { font: 0.72rem/1.5 var(--mono); }
+        .post-comments .comments-load { cursor: pointer; margin-bottom: 10px; }
+        .post-engagement-note { margin: 12px 0 0; color: var(--ink-faint); font: 0.7rem/1.6 var(--mono); }
+        .post-engagement-note a { color: inherit; text-decoration: underline; }
+
 </style>
     <link rel="stylesheet" href="editorial-theme.css?v=20261120c">
 </head>
@@ -1322,6 +1336,69 @@
             window.location.hash = '';
         };
 
+
+        // Stable post IDs keep readership and comments independent of URL aliases,
+        // tracking parameters, and the site's hash-based router.
+        const engagementRepo = 'gravityeffect1/blog-neural-decay';
+        function mountPostEngagement(container, post) {
+            const postKey = encodeURIComponent(post.id);
+            const viewHost = container.querySelector('.post-view-count');
+            if (viewHost) {
+                const badge = document.createElement('img');
+                badge.alt = 'Recorded article views';
+                badge.height = 20;
+                badge.referrerPolicy = 'no-referrer';
+                badge.addEventListener('error', () => {
+                    viewHost.textContent = 'Views unavailable';
+                }, { once: true });
+                badge.src = 'https://hits.sh/gravityeffect1.github.io/blog-neural-decay/views/' +
+                    postKey + '.svg?view=total&label=views&style=flat-square&color=80556d&labelColor=4b4250';
+                viewHost.replaceChildren(badge);
+            }
+
+            const comments = container.querySelector('.post-comments');
+            if (!comments) return;
+            const host = comments.querySelector('.comments-widget');
+            const loadButton = comments.querySelector('.comments-load');
+            const status = comments.querySelector('.comments-status');
+            const issueLink = comments.querySelector('.comments-github-link');
+            const issueTerm = 'Neural Decay: ' + post.id;
+            issueLink.href = 'https://github.com/' + engagementRepo + '/issues?q=' +
+                encodeURIComponent('is:issue in:title "' + issueTerm + '"');
+            let loaded = false;
+            let observer = null;
+            function loadComments() {
+                if (loaded || !comments.isConnected) return;
+                loaded = true;
+                if (observer) observer.disconnect();
+                loadButton.hidden = true;
+                status.textContent = 'Loading comments…';
+                const script = document.createElement('script');
+                script.src = 'https://utteranc.es/client.js';
+                script.setAttribute('repo', engagementRepo);
+                script.setAttribute('issue-term', issueTerm);
+                script.setAttribute('theme', 'github-light');
+                script.crossOrigin = 'anonymous';
+                script.async = true;
+                script.addEventListener('load', () => { status.textContent = ''; }, { once: true });
+                script.addEventListener('error', () => {
+                    loaded = false;
+                    script.remove();
+                    status.textContent = 'Comments could not load. Try again or open GitHub.';
+                    loadButton.hidden = false;
+                }, { once: true });
+                host.appendChild(script);
+            }
+            loadButton.addEventListener('click', loadComments);
+            if ('IntersectionObserver' in window) {
+                observer = new IntersectionObserver(entries => {
+                    if (!comments.isConnected) { observer.disconnect(); return; }
+                    if (entries.some(entry => entry.isIntersecting)) loadComments();
+                }, { rootMargin: '200px' });
+                observer.observe(comments);
+            }
+        }
+
         window.showFullPost = function(postId, trigger = null) {
             const post = allPosts.find(p => p.id === postId || (p.aliases || []).includes(postId));
             if (!post) return;
@@ -1341,6 +1418,7 @@
                         <div class="post-meta-line">
                             <span class="post-category">${post.category}</span>
                             <span class="post-date">${post.date}</span>
+                            <span class="post-view-count" aria-label="Article views"></span>
                         </div>
                         <h1>${post.title}</h1>
                         <div class="post-content">
@@ -1359,9 +1437,19 @@
                             ${post.id === 'plasmyrage' ? `
                             <a href="https://gravityeffect1.github.io/plasmyrage/" target="_blank" class="demo-link">View Live Demo &nearr;</a>` : ''}
                         </div>
+                        <p class="post-engagement-note">Views count recorded opens, not unique readers. Counts provided by <a href="https://hits.sh/privacy/" target="_blank" rel="noopener noreferrer">Hits</a>.</p>
+                        <section class="post-comments" aria-label="Article comments">
+                            <h2>Discussion</h2>
+                            <p>Questions, corrections, or a different perspective? Join the discussion below. Comments are public and use your GitHub account.</p>
+                            <button type="button" class="back-button comments-load">Load comments</button>
+                            <p class="comments-status" role="status" aria-live="polite"></p>
+                            <div class="comments-widget"></div>
+                            <p><a class="comments-github-link" target="_blank" rel="noopener noreferrer">Find this discussion on GitHub</a> · Powered by <a href="https://utteranc.es/" target="_blank" rel="noopener noreferrer">Utterances</a>.</p>
+                        </section>
                     </article>
                 </div>
             `;
+            mountPostEngagement(container, post);
             if (window.location.hash !== `#post-${post.id}`) window.location.hash = `post-${post.id}`;
             showProgressBar();
             requestAnimationFrame(() => {
