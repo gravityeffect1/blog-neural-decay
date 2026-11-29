@@ -1,0 +1,8 @@
+name = "neural-decay-comments"
+main = "worker.js"
+compatibility_date = "2026-11-29"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "neural-decay-comments"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
