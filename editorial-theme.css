@@ -1059,7 +1059,7 @@ body.reading-mode .bottom-pins { display: none; }
 
 /* Top banner: collage shown whole — original proportions and colours, no crop, no caption. */
 .banner-header.banner-top {
-  width: min(980px, calc(100% - 88px)); height: auto; aspect-ratio: 736 / 414;
+  width: min(1152px, calc(100% - 88px)); height: auto; aspect-ratio: 1672 / 941;
   margin: 18px auto 34px; background: none; border-radius: 3px; overflow: hidden;
 }
 .banner-header.banner-top img {
@@ -1070,3 +1070,21 @@ body.reading-mode .bottom-pins { display: none; }
 @media (max-width: 700px) {
   .banner-header.banner-top { width: calc(100% - 40px); height: auto; margin: 10px auto 24px; }
 }
+
+/* Contact card: one simple link to email. */
+.contact-card {
+  max-width: 1152px; margin: 5px auto 60px; padding: 44px 28px;
+  border: 1px solid var(--line); border-radius: 3px; background: var(--paper-raised);
+  text-align: center;
+}
+.contact-kicker { display: block; font: 600 .67rem/1.5 var(--mono); letter-spacing: .08em; color: var(--ink-faint); }
+.contact-card h2 { margin: 10px 0 22px; font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.1; color: var(--ink); }
+.contact-button {
+  display: inline-block; padding: 11px 24px; border: 1px solid var(--ink); border-radius: 3px;
+  font: 500 .75rem/1.4 var(--mono); letter-spacing: .04em; color: var(--paper-raised); background: var(--ink);
+  text-decoration: none; transition: background .2s ease;
+}
+.contact-button:hover { background: #444; border-color: #444; }
+body.reading-mode .contact-card { display: none; }
+@media (max-width: 1240px) { .contact-card { margin-left: 30px; margin-right: 30px; } }
+@media (max-width: 650px) { .contact-card { margin: 0 20px 42px; padding: 34px 20px; } }
