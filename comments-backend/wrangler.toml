@@ -5,4 +5,4 @@ compatibility_date = "2026-11-29"
 [[d1_databases]]
 binding = "DB"
 database_name = "neural-decay-comments"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "8fdd25ae-d969-47d4-9bad-f51e134af713"
