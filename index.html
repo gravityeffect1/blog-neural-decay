@@ -971,6 +971,15 @@
         .post-comments .comments-load { cursor: pointer; margin-bottom: 10px; }
         .post-engagement-note { margin: 12px 0 0; color: var(--ink-faint); font: 0.7rem/1.6 var(--mono); }
         .post-engagement-note a { color: inherit; text-decoration: underline; }
+        .guest-comment-form { display: grid; gap: 12px; margin: 20px 0; }
+        .guest-comment-form label { display: grid; gap: 5px; font: 0.8rem var(--mono); color: var(--ink); }
+        .guest-comment-form input, .guest-comment-form textarea { width: 100%; padding: 10px; border: 1px solid var(--line-strong); background: var(--paper-raised); color: var(--ink); font: 1rem var(--body-serif); }
+        .guest-comment-form textarea { resize: vertical; }
+        .guest-comment-form button { justify-self: start; }
+        .guest-comment-form button:disabled { opacity: .5; cursor: not-allowed; }
+        .guest-comment { padding: 14px 0; border-bottom: 1px dotted var(--line); overflow-wrap: anywhere; }
+        .guest-comment small { margin-left: 12px; color: var(--ink-faint); font: 0.7rem var(--mono); }
+        .guest-comment p { white-space: pre-wrap; }
 
 </style>
     <link rel="stylesheet" href="editorial-theme.css?v=20261120c">
@@ -1202,6 +1211,7 @@
     </div>
 
     <script src="posts.js?v=20261129-2"></script>
+    <script src="guest-comments.js"></script>
     <script>
         let currentView = 'all';
         let currentTag = null;
@@ -1358,6 +1368,7 @@
 
             const comments = container.querySelector('.post-comments');
             if (!comments) return;
+            if (window.mountGuestComments && window.mountGuestComments(comments, post)) return;
             const host = comments.querySelector('.comments-widget');
             const loadButton = comments.querySelector('.comments-load');
             const status = comments.querySelector('.comments-status');
