@@ -2,7 +2,7 @@
 // Never put the Turnstile secret in this file.
 window.neuralDecayComments = {
     endpoint: '',
-    siteKey: ''
+    siteKey: '0x4AAAAAAGYjpZwnNjHUGCUQ'
 };
 window.mountGuestComments = function(root, post) {
     const config = window.neuralDecayComments;
